@@ -181,3 +181,169 @@ We also collectively made our way through a team assessment form, analysing whet
 * Adding instructions on how to deploy app in README.
 * Adding a link to the wiki in README, citing it as the documentation of our project's journey.
 * Discussing and practicing the request / response cycles within our project.
+
+---
+
+#### <a name="week2Tuesday">Week 2, Tuesday, Afternoon</a>
+Achievements were shared and tasks redistributed
+* added faster loading background 
+* added favicon
+* setup: git ignore coverage files
+* setup: coverage badge added, additional configuration needed but agreed to set as low priority
+* User stories updated: Post specs broken down, including new 'like' feature (Trello no longer needed)
+* authentication progress: Devise now working. New users can sign up, log in, receive sign up confirmation & appropriate error messages.
+
+#### Reflections
+We noted any new issues discovered and identified needed to be done next:
+* add username field. (stretch goal, add username to posts)
+* transfer style sheets
+* delete superfluos pages
+* hide forgotten password page (extra: style and incorporate it)
+
+#### Retrospective
+The coverage badge was successfully added, though the team working on it realised additional configuration would be needed. We all agreed to set this as low priority, as the coverage tool itself operates fine. Learnings were made in terms of unstaging git files to be ignored. Lots of progress was made towards MVP. Username field was successfully added. Username is now visible on sign in. Feature tests where updated to match new pathing.
+
+---
+
+#### <a name="week2Wednesday">Week 2, Wednesday Morning</a>
+After going over our retro from yesterday, we set out the morning’s goals:
+
+* Complete User Sign Up and Log In routes
+* Link the Usernames to Posts
+* Fix validation for email and password
+* Set up a Devise Branch and DRY up tests
+* Transfer style sheets over to new Devise routes
+
+We decided that we would split into three groups of two and each tackle a set of related tasks. Jose and Max would sort out the styling transfer, Ayelisha and Hannah would link the usernames to posts with styling, while Marcus and Xain would DRY up the tests, create a maximum password limit for the sign up and log in forms, and set the landing page to the sign up page.
+
+#### Reflections
+The standup went smoothly and each team was given a pretty even workload. We had to spend about 40 minutes fixing Travis and ensuring everyone had an updated yml file before we could proceed, but we achieved most of the morning’s goals in spite of that.
+
+---
+
+#### Week 2, Wednesday Afternoon
+We had a couple of remaining tasks from the morning per pair, so we continued in our pairs on them instead of switching rolls. Specifically, these tasks were:
+	•	Create a redirect when a non-signed in user tries to visit the Posts page.
+	•	Transfer styling to Devise Views
+	•	Create styling for Posts page 
+
+Overall we made significant headway, particularly on the front end of the web app. The routing was essentially sorted, but still needed a bit of tweaking. The styling transfer depended on the routes being fixed, but the pages have been updated on a separate branch. By 5pm, we achieved our day’s goals on separate branches.
+
+#### Retrospective
+The team was productive by the day’s end and each pair was able to demonstrate the changes they made easily and understandably to the rest of the team. Everyone was confident in what we had achieved, but everyone felt that our only issue was that our respective merges would conflict as we all had to edit the tests somewhat. Marcus and Xain agreed that the time spent trying to sort out the root for Devise took long as there were too many conflicting sources of information on how to do it. 
+
+#### What went well:
+* We achieved all of our goals of the day, officially giving us an MVP
+
+#### What didn’t go well
+* We didn’t communicate enough as a team on when pushing and merging needed to happen.
+* Some of the research into Devise was time consuming.
+
+#### Key learnings:
+* Decide an approach to pushing and merging when everyone is working on similar files. Whose changes takes precedence? 
+* Splitting into teams and distributing work properly in a way that connects each pair’s task to the project as a whole is an effective way to deal with a group of varying User Stories.
+* Stack Overflow is a very helpful rabbit hole
+* Sorting out Devise from the beginning is imperative for avoiding bugs with TDD and routing.
+
+---
+
+#### <a name="week2Thursday">Week 2, Thursday, Morning</a>
+This morning we discussed the user stories that revolved around where to redirect a user if a login fails. This was to ensure we have interpreted the client’s requirements correctly.
+
+* Change redirect from login page to sign-up page.
+* Update tests for user controller (coverage is currently 89%).
+* Merge together branches.
+* Update wiki with useful resources we’ve used.
+
+
+#### Reflection
+Our wiki would be of more use to us if we were able to view the resources we referenced in order to solve issues. Our approach this morning will be to review active branches and, so we can have the same files for clarity, mob together to merge the branches that require merging before splitting up again into teams.
+
+---
+
+#### Week 2, Thursday, Afternoon
+We have now merged most branches and fixed conflicts / RSpec errors. Our app was not visible in heroku, despite deploying. After looking into the production environment, we realised that its database was out-of-date as it was missing a users table.
+It was resolved using [this StackOverflow question](https://stackoverflow.com/questions/28416156/devise-user-sign-up-on-heroku-deployment) - we did find that the first solution here was unnecessary, and we only needed to:
+
+Run `heroku pg:reset DATABASE --app “acebook-isambard”`
+
+Run `heroku run rake db:migrate --app “acebook-isambard”`. 
+
+The posts page now has a functioning delete button, allowing a user to delete their posts. However, a user can ONLY delete posts that they have made themselves. This was achieved by adding `<% if current_user.id == post.user_id %>` before displaying the delete button.
+
+Understanding what the button should look like (and how to style it) in order to delete a post: [StackOverflow Question.](https://stackoverflow.com/questions/47966824/style-rails-button-to/47966832)
+
+Determining what should be added to the PostsController in order to allow for a post to be deleted: [StackOverflow Question.](https://stackoverflow.com/questions/4177686/how-do-you-delete-an-activerecord-object)
+
+#### Reflection
+We feel we haven't interacted with our client enough, so we will be reaching out to them today to see if they would like any final changes. We are prioritising the posts page this afternoon, by focusing on implementing likes and the editing of posts as well as minor bug fixes.
+
+* Like and unlike posts.
+* Edit posts.
+* Time on posts is 1 hour out (fix).
+* Order posts: most recent at top.
+* Redirect to sign up.
+* Finish merging of styling branch.
+* Check-in with client.
+
+#### Retrospective
+Although we did not complete the like functionality today, we did make great progress with adding features for the posts (deleting, editing).
+
+[How to edit ActiveRecord attributes.](https://zaiste.net/rails_activerecord_updating_attributes_object_fields/)
+
+The styling branches have also been merged. We realised we should also look into adding comments, however as we will be presenting our product tomorrow we need to determine how much of that feature we can implement before the presentation. Our focus tomorrow will be on fixing any current styling issues and working on adding likes.
+
+---
+
+#### Useful links + problem solutions
+Devise wiki - great starting point for many devise issues:
+* https://github.com/plataformatec/devise/wiki/_pages
+
+How to make the Sign up page be root page (in Devise):
+* https://stackoverflow.com/questions/18903145/how-to-make-sign-up-page-be-root-page-in-devise
+
+How to redirect unauthorised visits:
+* https://github.com/plataformatec/devise/wiki/Redirect-to-new-registration-(sign-up)-path-if-unauthenticated
+* By default, Devise's `authenticate_user!` filter will redirect unauthenticated users to the login page. Example:
+```ruby
+class PostsController < ApplicationController
+  before_action :authenticate_user!
+  def new
+    @post = Post.new
+  end
+end
+
+```
+
+How to stub the authentication process when testing:
+* https://github.com/plataformatec/devise/wiki/How-To:-Stub-authentication-in-controller-specs
+* make sure to also load the test helpers into spec/rails_helper.rb
+```ruby
+require 'spec_helper'
+require 'rspec/rails'
+# note: require 'devise' after require 'rspec/rails'
+require 'devise'
+
+RSpec.configure do |config|
+  # For Devise > 4.1.1
+  config.include Devise::Test::ControllerHelpers, :type => :controller
+  # Use the following instead if you are on Devise <= 4.1.1
+  # config.include Devise::TestHelpers, :type => :controller
+end
+```
+
+---
+
+#### <a name="week2Friday">Week 2, Friday, Morning</a>
+We started this mornings retro with a recap of what was covered in yesterday's retro and made note of what was currently outstanding and who would be working on which tickets:
+* Likes and unlikes need to be added - Xain/ Marcus
+* Fixed test for the edit post function - Hannah/ Ayelisha
+* Implement comments - Hannah/ Ayelisha
+* Update User controller tests - Xain/ Marcus
+* Hide notice messages - Max/ Jose
+* Style new & edit posts and edit user pages - Max/ Jose
+
+#### Reflections
+This mornings retrospective went well and we managed to keep the session short and to the point. We felt like there is a decent amount of work to get on with and will check in later in the day to see how it is going.
+
+We has an interesting question from the coach as we had unfinished features production which is something we will discuss and evaluate how we can improve our Github workflow to avoid this issues.
