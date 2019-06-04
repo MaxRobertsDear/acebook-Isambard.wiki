@@ -12,7 +12,7 @@
 
 ### Week 2:
 
-[Monday](#week2Monday)
+(Monday was a Bank holiday)
 
 [Tuesday](#week2Tuesday)
 
