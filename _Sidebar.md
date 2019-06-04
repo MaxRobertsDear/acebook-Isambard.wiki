@@ -9,3 +9,15 @@
 [Thursday](#week1Thursday)
 
 [Friday](#week1Friday)
+
+### Week 2:
+
+[Monday](#week2Monday)
+
+[Tuesday](#week2Tuesday)
+
+[Wednesday](#week2Wednesday)
+
+[Thursday](#week2Thursday)
+
+[Friday](#week2Friday)
